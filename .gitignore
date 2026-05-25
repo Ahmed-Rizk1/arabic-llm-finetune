@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+eggs/
+*.egg
+
+# Training artifacts
+outputs/
+wandb/
+*.pt
+*.bin
+
+# Model weights (adapters are tracked separately)
+arabic_llama3_model/
+arabic_model/
+.venv
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary
+_parse_nb.py
+_nb_output.txt
+_nb_full.txt
+arabic_model.zip

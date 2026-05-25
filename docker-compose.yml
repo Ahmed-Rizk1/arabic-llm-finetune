@@ -1,0 +1,16 @@
+services:
+  arabic-llm:
+    build: .
+    ports:
+      - "7860:7860"
+    volumes:
+      - ./arabic_model:/app/arabic_model
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    environment:
+      - GRADIO_SERVER_NAME=0.0.0.0

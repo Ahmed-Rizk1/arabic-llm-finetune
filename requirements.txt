@@ -1,0 +1,22 @@
+# =============================================================================
+# Arabic LLM Fine-Tuning — Requirements
+# =============================================================================
+# Core dependencies for Unsloth + QLoRA fine-tuning on Llama-3-8B.
+# Install: pip install -r requirements.txt
+# Note: For Google Colab, install unsloth via the git URL instead:
+#   pip install "unsloth[colab-new] @ git+https://github.com/unslothai/unsloth.git"
+# =============================================================================
+
+unsloth
+transformers
+trl<0.9.0
+peft
+accelerate
+bitsandbytes
+datasets
+wandb
+torch
+xformers
+gradio
+sacrebleu
+rouge-score

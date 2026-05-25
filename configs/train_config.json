@@ -1,0 +1,59 @@
+{
+    "model": {
+        "name": "unsloth/llama-3-8b-Instruct-bnb-4bit",
+        "max_seq_length": 2048,
+        "dtype": null,
+        "load_in_4bit": true
+    },
+    "lora": {
+        "r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "bias": "none",
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "use_gradient_checkpointing": "unsloth",
+        "random_state": 3407
+    },
+    "dataset": {
+        "name": "FreedomIntelligence/alpaca-gpt4-arabic",
+        "split": "train",
+        "conversation_key": "conversations",
+        "human_role": "human",
+        "assistant_role": "gpt"
+    },
+    "training": {
+        "per_device_train_batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "warmup_steps": 5,
+        "max_steps": 60,
+        "learning_rate": 2e-4,
+        "optim": "adamw_8bit",
+        "weight_decay": 0.01,
+        "lr_scheduler_type": "linear",
+        "logging_steps": 1,
+        "seed": 3407,
+        "output_dir": "outputs",
+        "remove_unused_columns": false,
+        "report_to": "wandb"
+    },
+    "wandb": {
+        "project": "arabic-llama3-finetune",
+        "run_name": "llama3-8b-arabic-qlora"
+    },
+    "inference": {
+        "max_new_tokens": 300,
+        "use_cache": true,
+        "test_prompt": "اكتب دالة بلغة بايثون تقوم بفحص ما إذا كانت الكلمة المقروءة مقلوبة (Palindrome) أم لا، مع الشرح."
+    },
+    "save": {
+        "adapter_dir": "arabic_llama3_model"
+    }
+}
